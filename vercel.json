@@ -1,3 +1,4 @@
+{
 "builds": [{
     "src": "core/wsgi.py",
     "use": "@vercel/python",
@@ -9,3 +10,5 @@
     "dest": "core/wsgi.py" 
     }
 ]
+
+}
