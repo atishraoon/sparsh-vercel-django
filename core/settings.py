@@ -20,9 +20,6 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-35z3a$thzt_*=$+s_(0&ubb-^^3dl(8@@vizq=pt9*v)hi84wf'
-
 
 #use of environ
 
@@ -33,11 +30,15 @@ env = environ.Env()
 environ.Env.read_env()
 
 
+# SECURITY WARNING: keep the secret key used in production secret!
+SECRET_KEY = env('SECRET_KEY')
+
+
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['*','.vercel.app'] 
+ALLOWED_HOSTS = ['*'] 
 
 
 # Application definition
@@ -52,8 +53,6 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-
-    'import_export',
 
     'base.apps.BaseConfig'
 ]
@@ -172,9 +171,10 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL = 'login'
 
 
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_HOST_USER = 'sparsh.healthservice@gmail.com'
-EMAIL_HOST_PASSWORD = 'ytoz nlxp bwbv dplj'
-EMAIL_PORT = '587'
-EMAIL_USE_TLS = True
+EMAIL_HOST = env('EMAIL_HOST')
+EMAIL_HOST_USER = env('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD')
+EMAIL_PORT = env('EMAIL_PORT')
+EMAIL_USE_TLS =env('EMAIL_USE_TLS')
+
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
